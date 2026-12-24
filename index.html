@@ -49,171 +49,36 @@
                 background-repeat: repeat-x;
             }
 
-            #welcome {
-                color:white
-                
-            }
 
-            #title {
-                display:flex;
-                flex-direction:row; /* Stacks items from top to bottom */
-                align-items: center;    /* Centers items horizontally */
-                white-space: pre-wrap;
-            }
 
-            #stuff {
-                color: white;
+            #welcomer {
+                position: fixed;
+                background-color: white;
+                z-index: 1;
+                width: 100%;
+                height: 100%;
                 display: flex;
                 flex-direction: column; /* Stacks items from top to bottom */
                 align-items: center;    /* Centers items horizontally */
-                
-            }
-            #items{
-                width: 75vw;
-                               display: flex;
-                flex-direction: column; /* Stacks items from top to bottom */
-                align-items: center;    /* Centers items horizontally */
-                
-            }
-            a {
-                color: rgb(255, 251, 0)
             }
 
-            #item {
-                display:flex;
-                flex-direction: row;
- 
-                height: 100%;
-                width: 100%;
-                border-radius: 0px;
-                border-color: rgba(82, 38, 38, 0.8);
-                border-width: 5px;
-                background-color: rgba(209, 160, 160,0.1);
-                
-            }
-            
-            
+
+
 
             
         </style>
     </head>
     <body>
+    <div id="welcomer">
+        <div id="title"></div>
+        <img src="pictures/aart.png"></img>
+    </div>
         <div id="bg-img"></div>
         <div id="front">
-            <div id="title"></div>
-            <img src="./pictures/pfp.png" width="100px" height="150px">
-            
-            <div id="stuff" class="lilita-one-regular">
-                <h3>Now on a site because Discord profiles are boring 😭 (under construction)</h3>
-                <img src="./pictures/underconstruction.jpg"></img>
-                <div id="items">
-
-             </div>
-        </div>
-        
-        <script>
-            let welcome_text = "Welcome to my bio!"
 
 
-            var elements = []
-           
-            for(let i=0; i< welcome_text.length; i++) {
-                 var e = document.createElement("h1")
-                 e.textContent = welcome_text[i]
-                 e.className = "lilita-one-regular"
-                 e.id = "welcome"
-                 e.style.position = "relative"
-                 document.getElementById('title').appendChild(e)
-                 elements.push(e)
-            }
+</script>
 
-            var counter = 0;
-            setInterval(function(){
-                counter+=0.5;
-                for(let i=0; i<elements.length;i++) {
-                    const s = Math.floor(Math.sin(i+counter) * 2)
-                    elements[i].style.top = s.toString() + "px"
-                    elements[i].style.color = `rgb(${100+s*10+i},${50+s*10+i},${80+s*10+i})`
-                    //console.log(elements[i].style.top)
-                }
-            },50)
-            function add_normal_text(text,links){
-                var categories = document.getElementById("items")
-                
-
- 
-                var txt = document.createElement("h3")
-                txt.innerText=text
-                categories.appendChild(txt)
-                
-
-
-                
-
-                
-            }
-            function add_cat(imgurl,text,desc,links){
-                // fazer a formatação do titulo, foto de icone
-                // da categoria
-            
-                var categories = document.getElementById("items")
-                
-                var divbox=document.createElement("div")
-                divbox.id="item"
-                divbox.style.border="3px solid rgb(71, 55, 55)"
-                var img = document.createElement("img")
-                img.src = imgurl
-                img.style.height="150px"
-
-                if(imgurl!=""){
-                    divbox.appendChild(img)
-                }
-                
-
-                var text_div = document.createElement("div")
-                text_div.style.margin =" 0px 0px 0px 10px"
-
-                var description_div = document.createElement("div")
-                description_div.style.display="inline"
-                description_div.style.flexDirection="row"
-
-
-                var title = document.createElement("h2");
-                title.innerText = text
-                text_div.appendChild(title)
-
-                
-                var description = document.createElement("h3")
-                description.innerHTML = desc
-                if(links && links.length !=0) {
-
-                    for(let i=0; i<links.length; i++) {
-                        description.innerHTML = description.innerHTML.replace("{l}","<a href='"+links[i][1]+"'>"+links[i][0]+"</a>")
-                    }
-                } 
-                description_div.appendChild(description)
-                text_div.appendChild(description_div)
-
-                
-
-
-                divbox.appendChild(text_div)
-
-                categories.append(divbox)
-                categories.append(document.createElement("br"))
-                categories.append(document.createElement("br"))
-                
-            }
-            add_cat("./pictures/sean0x_hello.webp","SeaN0X","My real life name is victor, but online most people call me Sea.")
-            add_cat("","A little about me","I am 18 years old, male, Brazillian 🇧🇷, agnostic, mostly introvert. I also speak portuguese and english. i mostly spend my time on the internet doing a bit of anything, to be honest. nowadays i mostly like drawing and playing games, wherever you met me is somewhere i like to spend time! i am also a polymath, if you're deeply interested on basically anything and would like to talk about it with me, i'd love to learn!");
-            add_cat("","Why does this site exist at all?","I did not live enough to see them myself, but i loved those old internet, super creative html profiles people made on early internet, like those from {l}. i just feel like there isn't anywhere else for poeple to actively express themselves, and with the {l} coming to reality every day and people consuming more and more over creating, i just feel like i wanted a space of my own to share this idea, that you can still make your own unique stuff.",[["myspace","https://www.google.com/search?udm=2&q=myspace+profiles"],["dead internet theory","https://en.wikipedia.org/wiki/Dead_Internet_theory"]])
-            add_normal_text("Stuff i like")
-            add_cat("./pictures/anima3.webp","Geometry Dash", "I've been playing this game since 2023 and i broke 2 keyboards beacuse of it, still like it though. Click {l} to access my GDDL profile :P",[["HERE","https://gdladder.com/profile/59193"]])
-            add_cat("./pictures/osu.png","Osu","since i bought a digital tablet to make art, in 2026, i also tried osu, now it's also my favorite game, i play it when i don't want to rage with GD, and i'm working my way to 4 stars now. this game is just so satisfying and less punishing than GD and i love how i can play it at any moment.")
-            add_cat("./pictures/anima2.webp","Art","This is my main hobby today! i began taking art seriously in 2021 when i was on the my little pony community, and since then i fell in love with drawing, i genuinely just like the idea of knowing i don't understand how an concept works, and then understanding and being able to bring it to a visual myself with total freedom, i mainly draw furry characters nowadays")
-            add_cat("./pictures/programming.png","Programming", "I was interested in programming since 2017 but i really began learning in 2019 when i was with a hyperfocus on making discord selfbots, nowadays i rarely code, but i still use stuff i learned daily for something, even for this site! (don't look at the source code, it's terrible....) and i still love programming in C and Javascript today.")
-            add_cat("./pictures/math.jpg","Math", "I'll begin saying that i am NOT good at math, i know the basics of algebra, angles, geometry, derivatives and integrals, but i love it nonetheless, i always like to study some random subjects, one of my personal favorite ones is the collatz conjecture, it says that if you follow a simple list of steps with an initial number, it will always end in 4, no one to this day was able to prove it really always ends on 4 or not.")
-            
         </script>
         
     </body>
